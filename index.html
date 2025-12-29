@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>El Umbral · Novafer</title>
+
+<style>
+    
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* 🌌 Fondo galáctico */
+body {
+  background: url("galaxia.jpg") center/cover no-repeat fixed;
+}
+
+/* 🖤 Velo oscuro */
+#velo {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(0,0,0,0.2), #000 70%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🌀 Núcleo del umbral */
+#nucleo {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,240,220,0.9), rgba(255,200,150,0.3), rgba(0,0,0,0));
+  box-shadow:
+    0 0 40px rgba(255,220,180,0.6),
+    0 0 120px rgba(255,180,120,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.6s ease, box-shadow 0.6s ease;
+}
+
+/* ✨ Reacción */
+#nucleo:hover {
+  transform: scale(1.08);
+  box-shadow:
+    0 0 60px rgba(255,240,200,0.9),
+    0 0 180px rgba(255,200,150,0.6);
+}
+
+/* 🕊️ Texto */
+#texto {
+  position: absolute;
+  top: 18%;
+  width: 100%;
+  text-align: center;
+  color: rgba(255,230,210,0.85);
+}
+
+#texto h1 {
+  font-weight: 300;
+  letter-spacing: 6px;
+  margin-bottom: 10px;
+}
+
+#texto p {
+  font-size: 13px;
+  letter-spacing: 2px;
+  opacity: 0.7;
+}
+
+/* 🌫️ Desvanecer */
+.fade-out {
+  animation: fade 2.5s forwards;
+}
+
+@keyframes fade {
+  to { opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div id="velo">
+  <div id="texto">
+    <h1>EL UMBRAL</h1>
+    <p>No entras. Cruzas.</p>
+  </div>
+
+  <div id="nucleo"></div>
+</div>
+
+<script>
+const nucleo = document.getElementById("nucleo");
+const velo = document.getElementById("velo");
+
+nucleo.addEventListener("click", () => {
+  velo.classList.add("fade-out");
+  setTimeout(() => {
+    window.location.href = "portal.html"; // aquí entra a Novafer Studio
+  }, 2500);
+});
+let umbralActivo = true;
+
+document.addEventListener("click", () => {
+  if (!umbralActivo) return;
+  umbralActivo = false;
+
+  document.body.style.transition = "opacity 1.5s ease";
+  document.body.style.opacity = 0;
+
+  setTimeout(() => {
+    window.location.href = "dashboard.html";
+  }, 1500);
+});
+
+
+</script>
+
+</body>
+</html>
+>
